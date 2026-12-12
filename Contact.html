@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Tubura LMT</title>
+<style>
+  html {
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    margin: 0;
+    padding-top: 68px;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+  }
+
+  nav {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 24px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(22, 163, 74, 0.18);
+    box-shadow: 0 4px 18px rgba(22, 101, 52, 0.12);
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav .logo {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #f97316;
+    color: #431407;
+    font-weight: 800;
+  }
+
+  nav .logo span {
+    color: #431407;
+  }
+
+  nav a {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  nav a:hover,
+  nav a.active {
+    background-color: #16a34a;
+    color: #ffffff;
+  }
+
+  nav a:hover {
+    transform: translateY(-2px);
+  }
+
+  section {
+    background-color: #bbf7d0;
+  }
+
+  @media (max-width: 900px) {
+    body {
+      padding-top: 96px;
+    }
+
+    nav {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 96px;
+      padding: 8px 12px;
+    }
+
+    nav ul {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    nav a {
+      white-space: nowrap;
+    }
+  }
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="logo">🌱 TUBURA <span>LMT</span></div>
+  <ul>
+    <li><a href="index.html">Ahabanza</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="index.html#ibicuruzwa">Ifumbire & Imboto</a></li>
+    <li><a href="index.html#gutumiza">Tumiza</a></li>
+    <li><a href="contact.html" class="active">Twandikire</a></li>
+  </ul>
+</nav></header>
+
+<main>
+<section style="padding-top:130px">
+  <h2 class="main-title">Twandikire</h2>
+  <h3 class="sub-title">Ufite Ikibazo ku Ifumbire n'Imboto? Twandikire Ubu</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>📍 Aho Udukuriye</h3>
+      <p><b>Tubura LMT - Kanyegisozi</b><br>Kagari ka Kanyegisozi<br>Umurenge wa Kageyo<br>Akarere ka Huye, Rwanda</p>
+      <p style="margin-top:10px"><b>📞 Telefone / WhatsApp:</b><br>0780 505 948<br><br><b>✉️ Email:</b><br>tubura.kanyegisozi@gmail.com<br><br><b>🕒 Dukora:</b><br>Kuwa Mbere - Kuwa Gatandatu: 7:00 - 18:00<br>Ku Cyumweru: Tufunze</p>
+      <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80" alt="Umuhinzi" style="width:100%;border-radius:12px;margin-top:10px">
+    </div>
+    <div class="card">
+      <h3>✉️ Ohereza Ubutumwa</h3>
+      <form onsubmit="event.preventDefault(); alert('🎉 Murakoze! Ubutumwa bwawe bwakiriwe. Tuzagusubiza vuba.'); this.reset();">
+        <input type="text" placeholder="Amazina yawe *" required>
+        <input type="tel" placeholder="Telefone *" required>
+        <select><option>Ushaka iki?</option><option>Gutumiza Ifumbire</option><option>Gutumiza Imboto</option><option>Kubaza Igiciro</option><option>Ibindi</option></select>
+        <textarea rows="4" placeholder="Andika ubutumwa bwawe..." required></textarea>
+        <button type="submit">Ohereza Ubutumwa →</button>
+      </form>
+    </div>
+  </div>
+  <div class="card" style="margin-top:20px;text-align:center">
+    <h3>🚚 Delivery Muri Kanyegisozi Yose</h3>
+    <p>Kanyegisozi: 1,000 RWF | Gahororo / Kabeza: 1,500 RWF | Rugarama / Nyagisozi: 2,000 RWF<br>Igihe cyo kugeza: Uminsi 1-2 gusa</p>
+  </div>
+</section>
+</main>
+<footer><p>© 2026 Tubura LMT - Kanyegisozi, Kageyo | By Sibobugingo Valens - DTS Huye</p></footer>
+</body>
+</html>

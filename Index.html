@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUBURA LMT | Ifumbire n'Imboto - Nyagisozi, Kageyo</title>
+<style>
+  html {
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    padding-top: 68px;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;y
+    width: 100%;
+  }
+
+  nav {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 24px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(22, 163, 74, 0.18);
+    box-shadow: 0 4px 18px rgba(22, 101, 52, 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  nav .logo {
+    flex-shrink: 0;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #dc2626;
+    color: #ffffff;
+  }
+
+  nav .logo span {
+    color: #fee2e2;
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: block;
+    padding: 9px 10px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  nav a:hover,
+  nav a.active {
+    background-color: #16a34a;
+    color: #ffffff;
+  }
+
+  nav a:hover {
+    transform: translateY(-2px);
+  }
+
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  #ikibazo {
+    background-color: #bfdbfe;
+  }
+
+  #ibicuruzwa {
+    background-color: #fecaca;
+  }
+
+  #calculator {
+    background-color: #bfdbfe;
+  }
+
+  #home {
+    background-color: #1e3a8a;
+    color: #ffffff;
+  }
+
+  #home .hello,
+  #home p,
+  #home h1,
+  #home h2,
+  #home .hero-img p {
+    color: #ffffff;
+  }
+
+  #gutumiza {
+    background-color: #bbf7d0;
+  }
+
+  #faq {
+    background-color: #ffe4e6;
+  }
+
+  #contact {
+    background-color: #bbf7d0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    display: flex;
+    align-items: center;
+  }
+
+  .main-title,
+  .sub-title {
+    justify-content: center;
+  }
+
+  .main-title {
+    gap: 14px;
+    animation: headingIn 0.8s ease-out both;
+  }
+
+  .main-title::before,
+  .main-title::after {
+    content: "";
+    width: 42px;
+    height: 3px;
+    border-radius: 999px;
+    background: #16a34a;
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+  }
+
+  .main-title:hover::before,
+  .main-title:hover::after {
+    transform: scaleX(1);
+  }
+
+  .sub-title {
+    animation: headingIn 0.8s 0.12s ease-out both;
+  }
+
+  h1,
+  h2,
+  h3,
+  .hero-text,
+  .hero-img,
+  .card,
+  .product {
+    transition: color 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+  }
+
+  h1:hover,
+  h2:hover,
+  h3:hover {
+    color: #15803d;
+    transform: translateY(-3px);
+    text-shadow: 0 6px 16px rgba(22, 163, 74, 0.18);
+  }
+
+  .hero-text {
+    animation: heroSlide 0.9s ease-out both;
+  }
+
+  .hello {
+    color: #dc2626;
+    font-weight: 800;
+    animation: welcomePulse 1.8s ease-in-out infinite;
+  }
+
+  .badge {
+    display: inline-block;
+    margin: 4px 4px 4px 0;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background-color: #facc15;
+    color: #713f12;
+    font-weight: 700;
+  }
+
+  @keyframes welcomePulse {
+    0%,
+    100% {
+      color: #dc2626;
+      transform: translateY(0);
+      text-shadow: 0 0 0 rgba(220, 38, 38, 0);
+    }
+    50% {
+      color: #ef4444;
+      transform: translateY(-4px);
+      text-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
+    }
+  }
+
+  .hero-img {
+    animation: heroFade 1s 0.15s ease-out both;
+  }
+
+  .card,
+  .product {
+    animation: cardIn 0.65s ease-out both;
+  }
+
+  .card:hover,
+  .product:hover {
+    transform: translateY(-6px);
+  }
+
+  @keyframes headingIn {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroSlide {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes heroFade {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes cardIn {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main-title,
+    .sub-title,
+    .hero-text,
+    .hero-img,
+    .card,
+    .hello,
+    .product {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    nav {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 96px;
+      padding: 8px 12px;
+    }
+
+    body {
+      padding-top: 96px;
+    }
+
+    html,
+    section[id] {
+      scroll-padding-top: 116px;
+      scroll-margin-top: 116px;
+    }
+
+    nav ul {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    nav a {
+      white-space: nowrap;
+      padding: 7px 9px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  
+  
+
+    
+
+  
+</div>
+<nav>
+  <div class="logo">🌱 TUBURA <span>LMT</span></div>
+  <ul>
+    <li><a href="#home" class="active">Ahabanza</a></li>
+    <li><a href="#ikibazo">Ikibazo</a></li>
+    <li><a href="#ibicuruzwa">Ifumbire & Imboto</a></li>
+    <li><a href="#calculator">Bara Ingano</a></li>
+    <li><a href="#gutumiza">Tumiza</a></li>
+    <li><a href="#faq">Ibibazo</a></li>
+    <li><a href="#contact">Twandikire</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hello">👋 Murakaza neza i Nyagisozi, Kageyo</p>
+    <h1>TUBURA <span>LMT</span></h1>
+    <h2 class="subtitle-anim">Ifumbire n'Imboto Ku Gihe, Ku Giciro Cyiza</h2>
+    <p>Ntukongere kubura ifumbire n'imboto igihe cyo guhinga kigeze. Tumiza hano, tukuzanire iwawe mu Kagari ka Nyagisozi.</p>
+    <a href="#gutumiza" class="btn">Tumiza Ubu ↓</a>
+    <a href="#ibicuruzwa" class="btn btn-outline">Reba Ibiciro</a><br><br>
+    <span class="badge">✅ Ifumbire ihari: 2,450 Kg</span>
+    <span class="badge">🌽 Imboto ihari: 850 Kg</span>
+    <span class="badge">🚚 Delivery: Nyagisozi yose</span>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80" alt="Umurima w'ibigori">
+    <p><b>Tubura LMT - Duhinga Neza, Tweza Neza</b></p>
+  </div>
+</section>
+
+<!-- IKIBAZO -->
+<section id="ikibazo">
+  <h2 class="main-title">Ikibazo Twakemuye</h2>
+  
+  <h3 class="sub-title">Kubura Ifumbire n'Imboto mu kagari Ka Nyagisozi</h3>
+  <div class="grid">
+    <div class="card"><h3>❌ Mbere</h3><p>Abaturage bajyaga kure gushaka ifumbire, bakabura, igihe cyo guhinga kigashira. Imboto yajyaga ihenze, abandi bakayigura ku isoko ry'umukara.</p></div>
+    <div class="card"><h3>✅ Ubu na Tubura LMT</h3><p>Utumiza kuri website, ukabona igiciro nyacyo, ukabona niba ihari, tukakugezaho ifumbire n'imboto ku gihe, iwawe.</p></div>
+    <div class="card"><h3>🎯 Intego Yacu</h3><p>Gufasha abahinzi 500+ bo mu  kagari Ka nyagisozi kubona ifumbire n'imboto ku gihe, kongera umusaruro, no kugabanya inzara.</p></div>
+  </div>
+</section>
+
+<!-- IBICURUZWA -->
+<section id="ibicuruzwa">
+  <h2 class="main-title">Ifumbire n'Imboto Dufite</h2>
+  <h3 class="sub-title">Shakisha, Hitamo, Tumiza - Stock iri live</h3>
+  <input type="text" id="searchInput" placeholder="🔍 Shakisha... Andika: NPK, Urée, Ibigori..." onkeyup="searchProduct()">
+  <div style="margin-top:15px">
+    <button class="filter-btn active" onclick="filterProduct('all',this)">Byose</button>
+    <button class="filter-btn" onclick="filterProduct('ifumbire',this)">Ifumbire</button>
+    <button class="filter-btn" onclick="filterProduct('imboto',this)">Imboto</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <article class="product" data-type="ifumbire" data-name="NPK 17-17-17 ifumbire">
+      <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80" alt="Ifumbire NPK">
+      <span class="stock in">✅ Iraboneka</span>
+      <h3>NPK 17-17-17</h3><p>Ifumbire y'ibigori, ibishyimbo n'imboga. Ifumbire yuzuye.</p>
+      <p><b>1,800 RWF / Kg</b> | Stock: 1,200 Kg</p>
+      <button onclick="addToOrder('NPK 17-17-17 - 1800 RWF')">Tumiza Iyi ➕</button>
+    </article>
+    <article class="product" data-type="ifumbire" data-name="Urea urée ifumbire">
+      <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600&q=80" alt="Urée">
+      <span class="stock in">✅ Iraboneka</span>
+      <h3>Urée (Urea 46%)</h3><p>tuma ibigori bikura vuba, bigira amababi meza.</p>
+      <p><b>1,500 RWF / Kg</b> | Stock: 800 Kg</p>
+      <button onclick="addToOrder('Urée 46% - 1500 RWF')">Tumiza Iyi ➕</button>
+    </article>
+    <article class="product" data-type="ifumbire" data-name="DAP ifumbire">
+      <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80" alt="DAP">
+      <span class="stock low">⚠️ Isigaye ni nke</span>
+      <h3>DAP</h3><p>Ifumbire yo gutera - ituma imizi ikomera.</p>
+      <p><b>2,000 RWF / Kg</b> | Stock: 150 Kg</p>
+      <button onclick="addToOrder('DAP - 2000 RWF')">Tumiza Iyi ➕</button>
+    </article>
+    <article class="product" data-type="imboto" data-name="Imboto ibigori maize">
+      <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600&q=80" alt="Imboto ibigori">
+      <span class="stock in">✅ Iraboneka</span>
+      <h3>Imboto y'Ibigori (PAN 691)</h3><p>Yera vuba, irwanya indwara, umusaruro mwinshi.</p>
+      <p><b>4,500 RWF / Kg</b> | Stock: 400 Kg</p>
+      <button onclick="addToOrder('Imboto Ibigori PAN 691 - 4500 RWF')">Tumiza Iyi ➕</button>
+    </article>
+    <article class="product" data-type="imboto" data-name="Imboto ibishyimbo beans">
+      <img src="https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=600&q=80" alt="Ibishyimbo">
+      <span class="stock in">✅ Iraboneka</span>
+      <h3>Imboto y'Ibishyimbo</h3><p>Ibishyimbo byiza, byera vuba, biryoshye.</p>
+      <p><b>3,000 RWF / Kg</b> | Stock: 300 Kg</p>
+      <button onclick="addToOrder('Imboto Ibishyimbo - 3000 RWF')">Tumiza Iyi ➕</button>
+    </article>
+    <article class="product" data-type="imboto" data-name="Imboto imboga vegetables">
+      <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600&q=80" alt="Imboga">
+      <span class="stock in">✅ Iraboneka</span>
+      <h3>Imboto y'Imboga</h3><p>Karoti, Chou, Isombe, Inyanya - zose zihari.</p>
+      <p><b>2,500 RWF / Packet</b> | Stock: 150 Packets</p>
+      <button onclick="addToOrder('Imboto Imboga - 2500 RWF')">Tumiza Iyi ➕</button>
+    </article>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <h2 class="main-title">Bara Ingano Ukeneye</h2>
+  <h3 class="sub-title">Calculator - Menya ifumbire n'imboto ukeneye n'igiciro</h3>
+  <div class="card" style="max-width:600px;margin:auto">
+    <label>Uhinga iki?</label>
+    <select id="crop"><option value="ibigori">Ibigori</option><option value="ibishyimbo">Ibishyimbo</option><option value="imboga">Imboga</option></select>
+    <label>Ufite umurima ungana iki? (Hectare)</label>
+    <input type="number" id="hectare" value="1" min="0.1" step="0.1">
+    <button onclick="calculateNeed()">Bara Ubuso 🧮</button>
+    <div id="calcResult" style="margin-top:15px;background:#f0fdf4;padding:15px;border-radius:10px;display:none"></div>
+  </div>
+</section>
+
+<!-- GUTUMIZA -->
+<section id="gutumiza">
+  <h2 class="main-title">Tumiza Ifumbire n'Imboto</h2>
+  <h3 class="sub-title">Uzuza iyi form, tukugeraho mu Kagari ka Nyagisozi aho uri hose</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>📋 Form yo Gutumiza</h3>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <input type="text" id="name" placeholder="Amazina yawe *">
+        <input type="tel" id="phone" placeholder="Telefone * ex: 078...">
+        <select id="village"><option value="">Hitamo Umudugudu wawe *</option><option>Nyagisozi</option><option>Kinyana</option><option>Rukira</option><option>Nyabukobero</option><option>Agatare</option></select>
+        <textarea id="orderDetails" placeholder="Watumije iki? Ex: NPK 50Kg + Imboto Ibigori 5Kg"></textarea>
+        <select id="payment"><option>MoMo - MTN</option><option>Airtel Money</option><option>Cash ku Delivery</option></select>
+        <button type="submit">Ohereza Order Yanjye →</button>
+      </form>
+      <p id="orderMsg" style="margin-top:10px;font-weight:700;color:green"></p>
+      <p><b>Order yawe:</b> <span id="cart">Nta kintu urahitamo</span></p>
+    </div>
+    <div class="card">
+      <h3>📦 Ibiciro bya Delivery</h3>
+      <table>
+        <tr><th>Umudugudu</th><th>Delivery</th><th>Igihe</th></tr>
+        <tr><td>nyagisozi</td><td>1,000 RWF</td><td>Umunsi 1</td></tr>
+        <tr><td>kinyana / rukira</td><td>1,500 RWF</td><td>Umunsi 1-2</td></tr>
+        <tr><td>nyabukobero / Agatare</td><td>2,000 RWF</td><td>Umunsi 2</td></tr>
+      </table>
+      <h3 style="margin-top:15px">📞 Ukeneye Ubufasha?</h3>
+      <p>Call / WhatsApp: <b>0784272806</b><br> Tubura LMT - Nyagisozi, Kageyo</p>
+      <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&q=80" alt="Umuhinzi" style="width:100%;border-radius:12px;margin-top:10px">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2 class="main-title">Ibibazo Bikunze Kubazwa (FAQ)</h2>
+  <h3 class="sub-title">Kanda ku kibazo ubone igisubizo</h3>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">❓ Natumiza nde, ifumbire ingeraho ryari? +</button><p class="faq-a">Nitumiza uyu munsi, tukuzanira ejo cyangwa mu minsi 2, bitewe n'umudugudu wawe mu Kanyegisozi.</p></div>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">❓ Nshobora kwishyura na MoMo? +</button><p class="faq-a">Yego! Twemera MTN MoMo, Airtel Money, na Cash ku delivery.</p></div>
+  <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">❓ Ifumbire ni iy'ukuri? +</button><p class="faq-a">Yego, ifumbire yacu ituruka kuri Tubura LMT, ifite ubuziranenge, kandi tugufasha kuyikoresha neza.</p></div>
+</section>
+
+<section id="contact">
+  <h2 class="main-title">Twandikire</h2>
+  <h3 class="sub-title">Tubura LMT - Nyagisozi, Kageyo, Huye</h3>
+  <p style="text-align:center">📍 nyagisozi, Kageyo, Gatsibo| 📞 0784272806| ✉️ tubura.valenssibogingo33@gmail.com | By: Sibobugingo Valens</p>
+</section>
+</main>
+<footer><p>© 2026 Tubura LMT - nyagisozi | Gukemura Ikibazo cy'Ifumbire n'Imboto | Made by Sibobugingo Valens - DTS Huye</p></footer>
+<script src="tubura.js"></script>
+</body>
+</html>
